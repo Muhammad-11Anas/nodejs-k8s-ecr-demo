@@ -1,0 +1,16 @@
+{
+  "name": "nodejs-k8s-ecr-demo",
+  "version": "1.0.0",
+  "description": "Simple Node.js web app for a Cloud Computing course: containerized with Docker, stored in Amazon ECR, deployed to single-node Minikube on an EC2 instance.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "license": "MIT"
+}

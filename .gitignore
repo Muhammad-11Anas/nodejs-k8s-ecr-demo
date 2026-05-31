@@ -1,0 +1,8 @@
+node_modules
+npm-debug.log
+.env
+
+# NEVER commit your EC2 private key
+*.pem
+
+.DS_Store

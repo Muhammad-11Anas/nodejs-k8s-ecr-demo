@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nodejs-app
+  labels:
+    app: nodejs-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nodejs-app
+  template:
+    metadata:
+      labels:
+        app: nodejs-app
+    spec:
+      containers:
+        - name: nodejs-app
+          # >>> REPLACE THIS with YOUR ECR image URI (see README, Section 6). <<<
+          # Example: 123456789012.dkr.ecr.ap-south-1.amazonaws.com/nodejs-k8s-demo:v1
+          image: <ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/nodejs-k8s-demo:v1
+
+          # We pre-load the image into Minikube with `minikube image load`, so the
+          # cluster itself must NOT try to pull it from ECR (it has no AWS creds).
+          # IfNotPresent => use the already-loaded image. (Never also works.)
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 3000
+
+          # Keep requests tiny: this runs on a 1 GB node alongside the control plane.
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "128Mi"
+
+          # Readiness: don't send traffic until /health returns 200.
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          # Liveness: restart the container if /health stops returning 200.
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 20

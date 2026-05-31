@@ -1,0 +1,13 @@
+# Keep these OUT of the Docker build context / image.
+node_modules
+npm-debug.log
+.git
+.gitignore
+.dockerignore
+Dockerfile
+k8s
+docs
+*.md
+.env
+*.pem
+.DS_Store
